@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Details - House Hunters</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">HouseHunters</div>
+        <div>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="help.html">Help</a>
+            <a href="login.html">Login</a>
+            <a href="signup.html">Signup</a>
+        </div>
+    </nav>
+
+    <div class="details-container">
+        <div id="house-details"></div>
+    </div>
+
+    <footer>
+        &copy; 2025 House Hunters. All rights reserved.
+    </footer>
+
+    <script>
+     
+        const params = new URLSearchParams(window.location.search);
+        const houseId = params.get('id');
+
+ 
+        const houses = [
+            {
+                id: 1,
+                name: "Bedsitter",
+                location: "Kangaru",
+                price: "KES 12,000/Month",
+                description: "A cozy bedsitter located in Kangaru, close to the main road and shops.",
+                image: "images/house1.jpg",
+                contact: "0712 345 678"
+            },
+            {
+                id: 2,
+                name: "Apartment",
+                location: "G-Town",
+                price: "KES 65,000/Month",
+                description: "Modern apartment with 3 bedrooms, secure parking, and WiFi.",
+                image: "images/house2.jpg",
+                contact: "0721 654 987"
+            },
+            {
+                id: 3,
+                name: "Two Bedroom",
+                location: "Kamiu",
+                price: "KES 15,000/Month",
+                description: "Spacious two-bedroom house with a garden and balcony.",
+                image: "images/house3.jpg",
+                contact: "0798 123 456"
+            },
+            {
+                id: 4,
+                name: "One Bedroom",
+                location: "Kamiu",
+                price: "KES 10,000/Month",
+                description: "Clean one-bedroom house near local markets and schools.",
+                image: "images/house4.jpg",
+                contact: "0755 432 190"
+            },
+            {
+                id: 5,
+                name: "Bedsitter",
+                location: "G-Town",
+                price: "KES 6,000/Month",
+                description: "Affordable bedsitter with access to shared kitchen and bathroom.",
+                image: "images/house5.jpg",
+                contact: "0789 210 334"
+            },
+            {
+                id: 6,
+                name: "Two Bedroom",
+                location: "Kangaru",
+                price: "KES 10,000/Month",
+                description: "Well-lit two-bedroom apartment with tiled floors and modern finish.",
+                image: "images/house6.jpg",
+                contact: "0733 567 890"
+            }
+        ];
+
+     
+        const selected = houses.find(h => h.id == houseId);
+
+    
+        if (selected) {
+            document.getElementById("house-details").innerHTML = `
+                <div class="house-detail">
+                    <img src="${selected.image}" alt="${selected.name}">
+                    <h2>${selected.name}</h2>
+                    <p><strong>Location:</strong> ${selected.location}</p>
+                    <p><strong>Price:</strong> ${selected.price}</p>
+                    <p>${selected.description}</p>
+                    <p><strong>Contact:</strong> <a href="tel:${selected.contact}">${selected.contact}</a></p>
+                    <a href="index.html" class="back-btn">← Back to Home</a>
+                </div>
+            `;
+        } else {
+            document.getElementById("house-details").innerHTML = "<p>House not found!</p>";
+        }
+    </script>
+
+</body>
+</html>
